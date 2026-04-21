@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learning Platform</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f1f5f9;}
+header{background:#0f172a;color:white;padding:20px;text-align:center;font-size:28px;}
+.container{padding:25px;}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.course-card,.module{background:white;padding:15px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1);cursor:pointer;}
+.course-card:hover,.module:hover{transform:translateY(-3px);}
+#modules,#content,#quiz{margin-top:20px;padding:20px;background:white;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+button{padding:10px 15px;background:#2563eb;color:white;border:none;border-radius:6px;cursor:pointer;margin-top:10px;}
+pre{white-space:pre-wrap;font-size:15px;line-height:1.6;}
+</style>
+</head>
+<body>
+
+<header>AI Learning Courses</header>
+
+<div class="container">
+
+<div class="course-grid" id="courseGrid">
+<div class="course-card" onclick="openCourse('python')">Python Programming</div>
+<div class="course-card" onclick="openCourse('web')">Web Development</div>
+<div class="course-card" onclick="openCourse('java')">Java Programming</div>
+<div class="course-card" onclick="openCourse('sql')">SQL Database</div>
+<div class="course-card" onclick="openCourse('flask')">Flask Development</div>
+<div class="course-card" onclick="openCourse('dsa')">Data Structures</div>
+<div class="course-card" onclick="openCourse('ai')">Artificial Intelligence</div>
+<div class="course-card" onclick="openCourse('cloud')">Cloud Computing</div>
+<div class="course-card" onclick="openCourse('cyber')">Cyber Security</div>
+</div>
+
+<div id="modules"></div>
+<div id="content"></div>
+<div id="quiz"></div>
+
+</div>
+
+<script>
+const courses = {
+python:[
+{title:"Module 1: Introduction to Python", content:`Python is a high-level interpreted language used for software development, automation, AI, machine learning, and web development.
+Python syntax is simple and easy to read, resembling human language.
+It is cross-platform, running on Windows, Linux, and Mac.
+Python supports object-oriented, procedural, and functional programming.
+Python comes with a large standard library.
+Indentation is used instead of braces.
+It is widely used in industry for rapid development.
+Python uses .py files.
+The interpreter executes code line by line.
+Example: print("Hello World")`},
+{title:"Module 2: Variables & Data Types", content:`Variables store values in memory.
+Python doesn't require type declaration.
+Basic types: int, float, string, bool.
+Dynamic typing allows changing the type later.
+Variable names must be meaningful.
+Python is case-sensitive.
+Multiple assignment is allowed.
+Variables are essential for calculations.
+They help store user input or intermediate results.
+Example: x = 10; name = "Samiksha"`},
+{title:"Module 3: Operators", content:`Operators perform computations.
+Arithmetic operators: +, -, *, /, %.
+Comparison: ==, !=, >, <.
+Logical: and, or, not.
+Assignment: =, +=, -=.
+Operators control logic and flow.
+They can combine expressions.
+Useful in decision making.
+Operator precedence matters.
+Example: a = 10; b = 5; print(a+b)`},
+{title:"Module 4: Conditional Statements", content:`Conditions control program decisions.
+if checks a condition.
+else handles alternative cases.
+elif handles multiple alternatives.
+Nested if is allowed.
+Conditions return boolean values.
+Used in branching logic.
+Can combine with logical operators.
+Helps validate input.
+Used in automation.
+Example: if age>=18: print("Adult")`},
+{title:"Module 5: Loops", content:`Loops repeat code.
+for loops iterate over sequences.
+while loops repeat until a condition is false.
+break stops the loop.
+continue skips current iteration.
+Nested loops possible.
+Used for automation.
+Loop counters can control repetition.
+Can combine with else.
+Example: for i in range(5): print(i)`},
+{title:"Module 6: Functions", content:`Functions create reusable blocks.
+Defined using def keyword.
+Can take parameters.
+Can return values.
+Helps modularize code.
+Can call from other modules.
+Supports recursion.
+Default arguments allowed.
+Helps testing and debugging.
+Example: def add(a,b): return a+b`},
+{title:"Module 7: Lists", content:`Lists store multiple items.
+Mutable datatype.
+Index starts from 0.
+Can contain mixed types.
+append() adds elements.
+remove() deletes elements.
+Slicing extracts portions.
+Useful for collections.
+Supports loops and functions.
+Example: a=[1,2,3]; print(a[0])`},
+{title:"Module 8: Dictionaries", content:`Dictionaries store key-value pairs.
+Keys are unique.
+Fast lookup.
+Mutable.
+Values can be any type.
+Useful for mapping data.
+Access via key: dict[key].
+Supports nested dictionaries.
+Iteration possible.
+Example: student={"name":"Samiksha"}; print(student["name"])`},
+{title:"Module 9: File Handling", content:`Files store permanent data.
+open() opens file.
+read() reads file.
+write() writes data.
+close() closes file.
+Supports modes: r, w, a.
+Useful for logs and persistence.
+Can read line by line.
+Can read all at once.
+Example: f=open("a.txt","w"); f.write("Hello")`},
+{title:"Module 10: OOP in Python", content:`OOP defines classes and objects.
+Objects represent real entities.
+Encapsulation hides details.
+Inheritance reuses code.
+Polymorphism allows multiple forms.
+Methods define behavior.
+Attributes define state.
+Supports constructors.
+Useful in large programs.
+Example: class A: pass`}
+],
+
+  // -------------------- Web Development --------------------
+  web:[
+    {title:"Module 1: HTML Basics", content:`HTML is the backbone of web pages.
+It defines structure using tags like <html>, <head>, <body>.
+Headings, paragraphs, lists, images, and links are common elements.
+Attributes provide additional information for tags.
+HTML forms allow user input.
+Semantic tags improve accessibility and SEO.
+Comments can be added with <!-- comment -->.
+HTML files use .html extension.
+Browser renders HTML into visible page.
+Example: <h1>Hello World</h1>`},
+    {title:"Module 2: Forms", content:`Forms collect user data.
+Input types include text, number, password, email.
+Textarea allows multiline input.
+Select and radio buttons enable choices.
+Forms use action and method attributes.
+Validation can be added with required and pattern.
+Forms can be styled with CSS.
+They are essential for interactive websites.
+Submit buttons send data to servers.
+Example: <form><input type='text'></form>`},
+    {title:"Module 3: CSS Basics", content:`CSS styles HTML elements.
+Can set color, font, size, spacing.
+Selectors choose which elements to style.
+Class and ID selectors allow reusability.
+External CSS is linked via <link>.
+Inline and internal styles exist.
+Supports margin, padding, borders.
+Backgrounds and images can be added.
+Helps improve page layout.
+Example: h1 { color: red; }`},
+    {title:"Module 4: Box Model", content:`All elements are boxes.
+Components: content, padding, border, margin.
+Padding creates space inside the border.
+Margin creates space outside the element.
+Border can be styled with width, color, style.
+Box-sizing can alter sizing behavior.
+Helps manage layout precisely.
+Useful for responsive design.
+Combined with CSS grid/flexbox.
+Example: div { padding: 10px; margin: 5px; }`},
+    {title:"Module 5: Flexbox", content:`Flexbox arranges elements in a row or column.
+justify-content controls horizontal alignment.
+align-items controls vertical alignment.
+flex-wrap allows wrapping of items.
+flex-grow, flex-shrink, flex-basis control size.
+Useful for responsive design.
+Simplifies complex layouts.
+Reduces float usage.
+Works with nested flex containers.
+Example: display: flex; justify-content: center;`},
+    {title:"Module 6: Grid", content:`CSS Grid creates two-dimensional layouts.
+Defines rows and columns.
+grid-template-columns/rows define sizes.
+gap sets spacing between items.
+grid-area names grid cells.
+Allows precise placement.
+Nested grids are supported.
+Works with media queries for responsiveness.
+Simplifies complex page designs.
+Example: display: grid; grid-template-columns: 1fr 1fr;`},
+    {title:"Module 7: Responsive Design", content:`Responsive design adapts to screen size.
+Media queries adjust CSS for devices.
+Percentages and viewport units are used.
+Flexible images and fonts scale.
+Breakpoints define layout changes.
+Grid and flexbox aid responsiveness.
+Avoid fixed widths for containers.
+Mobile-first design is preferred.
+Improves user experience on all devices.
+Example: @media(max-width:768px){...}`},
+    {title:"Module 8: JavaScript Basics", content:`JavaScript adds interactivity to pages.
+Variables store data.
+Functions perform reusable logic.
+Events respond to user actions.
+DOM manipulation updates HTML dynamically.
+Loops and conditions control flow.
+Can validate forms.
+Supports arrays and objects.
+Works with APIs to fetch data.
+Example: document.getElementById('id')`},
+    {title:"Module 9: DOM Manipulation", content:`DOM represents the page structure.
+Document object allows access to elements.
+getElementById, querySelector select elements.
+innerHTML updates content.
+addEventListener handles events.
+CreateElement adds new elements.
+appendChild inserts elements.
+RemoveChild deletes elements.
+Useful for interactive apps.
+Example: document.createElement('div')`},
+    {title:"Module 10: Events", content:`Events are user interactions.
+Click, mouseover, keypress are common events.
+Event listeners attach to elements.
+PreventDefault stops default action.
+StopPropagation stops bubbling.
+Event object provides details.
+Can handle multiple events.
+Used in forms, buttons, animations.
+Improves UX and interactivity.
+Example: button.addEventListener('click', function(){...})`}
+  ],
+
+  // -------------------- Java --------------------
+  java:[
+    {title:"Module 1: Java Basics", content:`Java is object-oriented.
+Runs on JVM.
+Platform independent.
+Syntax is similar to C.
+Supports classes and objects.
+Variables must be typed.
+Methods define behavior.
+Supports inheritance.
+Used in Android and enterprise apps.
+Example: System.out.println("Hello");`},
+    {title:"Module 2: Variables", content:`Variables store data.
+Must declare type.
+Primitive types: int, float, boolean, char.
+Reference types: arrays, strings, objects.
+Constants with final keyword.
+Naming rules apply.
+Variables can be initialized.
+Supports scope rules.
+Local, global, instance variables.
+Example: int x = 10; String name = "Samiksha";`},
+    {title:"Module 3: Operators", content:`Arithmetic: + - * / %.
+Comparison: == != > <.
+Logical: && || !.
+Assignment: = += -=.
+Bitwise: &, |, ^, ~.
+Operators control logic.
+Operator precedence matters.
+Used in conditions.
+Supports expressions.
+Example: a = 5; b = 10; int c = a+b;`},
+    {title:"Module 4: Conditions", content:`if checks conditions.
+else handles alternative.
+else if handles multiple.
+switch handles multiple cases.
+Nested if allowed.
+Boolean expressions evaluate true/false.
+Comparison operators are used.
+Logical operators combine conditions.
+Used in decision making.
+Example: if(age>18) System.out.println("Adult");`},
+    {title:"Module 5: Loops", content:`for loops iterate sequences.
+while loops repeat until false.
+do-while loops execute at least once.
+break exits loop.
+continue skips iteration.
+Nested loops possible.
+Counters control repetitions.
+Used in automation.
+Looping over arrays.
+Example: for(int i=0;i<5;i++){System.out.println(i);}`},
+    {title:"Module 6: Arrays", content:`Arrays store multiple elements.
+Fixed size.
+Access via index.
+Supports loops.
+Multidimensional arrays allowed.
+Stores primitives and objects.
+Useful for collections.
+Iterate using for loop.
+Array length property.
+Example: int arr[]={1,2,3};`},
+    {title:"Module 7: Methods", content:`Methods define reusable code.
+Defined inside class.
+Can take parameters.
+Can return values.
+Supports overloading.
+Helps modularity.
+Can be recursive.
+Supports encapsulation.
+Example: public int add(int a,int b){return a+b;}
+Used in programs.`},
+    {title:"Module 8: Classes", content:`Class blueprint for objects.
+Contains attributes and methods.
+Supports encapsulation.
+Can be instantiated.
+Constructors initialize objects.
+Supports inheritance.
+Nested classes possible.
+Access modifiers public/private/protected.
+Used to organize code.
+Example: class Person { String name; }`},
+    {title:"Module 9: Inheritance", content:`Reuse code from parent class.
+Extends keyword used.
+Supports single, multilevel inheritance.
+Constructors called in order.
+Super keyword access parent.
+Override methods to change behavior.
+Polymorphism works with inheritance.
+Encapsulation still applies.
+Used to reduce redundancy.
+Example: class Student extends Person {}`},
+    {title:"Module 10: Exception Handling", content:`Handles runtime errors.
+try block executes code.
+catch handles exceptions.
+finally always runs.
+Throw keyword raises exceptions.
+Multiple catch blocks allowed.
+Custom exceptions possible.
+Useful in production.
+Prevents crashes.
+Example: try{ int x=5/0;}catch(Exception e){}`}
+],
+// -------------------- SQL Database --------------------
+sql:[
+  {title:"Module 1: Introduction to SQL", content:`SQL (Structured Query Language) is used to manage relational databases.
+It allows querying, updating, and managing data.
+Supports operations like SELECT, INSERT, UPDATE, DELETE.
+Tables consist of rows and columns.
+SQL is standardized across most RDBMS.
+Commands are case-insensitive.
+Can create, alter, drop databases and tables.
+Supports constraints for data integrity.
+Used in MySQL, PostgreSQL, Oracle, SQL Server.
+Example: SELECT * FROM users;`},
+  {title:"Module 2: Data Types", content:`SQL has numeric, string, date, and boolean types.
+INT, FLOAT, DECIMAL store numbers.
+VARCHAR, CHAR store text.
+DATE, DATETIME store time values.
+BOOLEAN represents true/false.
+Choosing correct type optimizes storage.
+Constraints enforce type rules.
+Used in table creation.
+Helps prevent invalid data entry.
+Example: CREATE TABLE students(id INT, name VARCHAR(50));`},
+  {title:"Module 3: Joins", content:`Joins combine data from multiple tables.
+Types: INNER, LEFT, RIGHT, FULL OUTER.
+Used to retrieve related data efficiently.
+ON clause specifies join condition.
+Can join multiple tables.
+Supports aggregation after join.
+Helps maintain normalized databases.
+Essential for complex queries.
+Joins improve data insights.
+Example: SELECT * FROM orders INNER JOIN customers ON orders.customer_id=customers.id;`},
+  {title:"Module 4: Aggregate Functions", content:`Aggregate functions perform calculations on sets of data.
+Includes SUM, AVG, COUNT, MAX, MIN.
+Used with GROUP BY for summaries.
+Helps in reporting and analysis.
+Can filter using HAVING clause.
+Useful for dashboards.
+Supports combination with joins.
+Optimizes query performance.
+Provides statistical insights.
+Example: SELECT COUNT(*) FROM users;`},
+  {title:"Module 5: GROUP BY & ORDER BY", content:`GROUP BY groups rows with same values.
+Used with aggregate functions.
+ORDER BY sorts results ascending or descending.
+Can sort multiple columns.
+Combines with WHERE filters.
+Improves readability of reports.
+Essential for analytics.
+Can use aliases for readability.
+Supports multiple levels of grouping.
+Example: SELECT department, COUNT(*) FROM employees GROUP BY department ORDER BY COUNT(*) DESC;`},
+  {title:"Module 6: Subqueries", content:`Subqueries are queries within queries.
+Can return single or multiple values.
+Used in SELECT, WHERE, FROM clauses.
+Helps in complex filtering.
+Supports correlated and non-correlated types.
+Can improve code readability.
+Avoids multiple queries from app side.
+Optimizes certain database operations.
+Important for nested data analysis.
+Example: SELECT name FROM employees WHERE id IN (SELECT employee_id FROM projects);`},
+  {title:"Module 7: Indexes", content:`Indexes speed up query performance.
+Types: single-column, multi-column.
+Supports unique and primary key constraints.
+Reduces full table scans.
+Improves SELECT efficiency.
+Can impact INSERT/UPDATE speed.
+Useful for large datasets.
+Can be dropped if not needed.
+Supports B-tree, hash types.
+Example: CREATE INDEX idx_name ON employees(name);`},
+  {title:"Module 8: Views", content:`Views are virtual tables.
+Derived from SELECT queries.
+Can simplify complex queries.
+Provides security abstraction.
+Supports read-only or updatable views.
+Used in reporting dashboards.
+Helps maintain consistency.
+Improves code maintainability.
+Can combine multiple tables in one view.
+Example: CREATE VIEW emp_view AS SELECT name, salary FROM employees;`},
+  {title:"Module 9: Transactions", content:`Transactions group multiple SQL statements.
+ACID properties: Atomicity, Consistency, Isolation, Durability.
+COMMIT saves changes.
+ROLLBACK reverts changes.
+Supports SAVEPOINT for partial rollback.
+Essential in banking and e-commerce.
+Ensures data reliability.
+Prevents partial updates.
+Can combine with stored procedures.
+Example: START TRANSACTION; UPDATE account SET balance=balance-100 WHERE id=1; COMMIT;`},
+  {title:"Module 10: Stored Procedures", content:`Stored procedures are precompiled SQL statements.
+Can accept parameters.
+Encapsulate business logic in database.
+Reusable and maintainable.
+Improves performance.
+Supports conditional logic and loops.
+Can be scheduled or triggered.
+Enhances security by limiting direct table access.
+Helps maintain consistency.
+Example: CREATE PROCEDURE AddEmployee(IN name VARCHAR(50)) BEGIN INSERT INTO employees(name) VALUES(name); END;`}
+],
+
+// -------------------- Flask Development --------------------
+flask:[
+  {title:"Module 1: Introduction to Flask", content:`Flask is a lightweight Python web framework.
+Uses Werkzeug and Jinja2.
+Supports routing and URL mapping.
+Handles GET and POST requests.
+Templates render dynamic HTML.
+Integrates easily with databases.
+Supports sessions and cookies.
+Good for APIs and web apps.
+Lightweight and modular design.
+Example: @app.route('/') def home(): return 'Hello'`},
+  {title:"Module 2: Templates", content:`Flask uses Jinja2 templates.
+Templates generate dynamic HTML.
+Supports variables and expressions.
+Can use loops and conditionals.
+Helps maintain separation of logic and presentation.
+Supports template inheritance.
+Blocks define reusable sections.
+Filters modify output dynamically.
+Templates stored in 'templates' folder.
+Example: {{ name }} displays variable`},
+  {title:"Module 3: Forms", content:`Flask handles forms via POST method.
+Access data using request.form.
+Supports CSRF protection.
+Validation can be done in backend.
+WTForms library simplifies form handling.
+Forms can redirect upon submission.
+Error messages can be displayed.
+Supports file uploads.
+Useful for login and registration.
+Example: name = request.form['name']`},
+  {title:"Module 4: Static Files", content:`Static files include CSS, JS, images.
+Placed in 'static' folder.
+Linked via url_for('static', filename='...').
+Helps improve page design.
+Supports caching for performance.
+Can organize files in subfolders.
+Accessed in templates easily.
+Supports fonts and icons.
+Essential for frontend assets.
+Example: <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">`},
+  {title:"Module 5: Blueprints", content:`Blueprints organize large Flask apps.
+Allow modular routing.
+Each blueprint can have templates and static files.
+Helps in collaborative development.
+Supports versioning.
+Improves maintainability.
+Can be registered in main app.
+Supports API endpoints.
+Useful for multi-module applications.
+Example: bp = Blueprint('auth', __name__)`},
+  {title:"Module 6: Database Integration", content:`Flask integrates with databases using Flask-SQLAlchemy.
+Define models as Python classes.
+Supports CRUD operations easily.
+Session handles transactions.
+Can use SQLite, MySQL, PostgreSQL.
+Migration tools manage schema changes.
+Supports relationships between tables.
+Queries are object-oriented.
+Helps in rapid application development.
+Example: User.query.filter_by(name='Samiksha').first()`},
+  {title:"Module 7: Authentication", content:`User authentication protects endpoints.
+Flask-Login handles sessions.
+Passwords stored securely with hashing.
+LoginRequired decorator enforces login.
+Supports remember-me functionality.
+Allows role-based access.
+Handles logout and session expiration.
+Can restrict certain pages.
+Supports password reset workflows.
+Example: login_user(user)`},
+  {title:"Module 8: APIs", content:`Flask can build RESTful APIs.
+Routes return JSON data.
+Supports GET, POST, PUT, DELETE methods.
+Use jsonify to return responses.
+Can integrate with frontend frameworks.
+API endpoints can be versioned.
+Supports token-based authentication.
+Useful for mobile and web apps.
+Test with Postman or curl.
+Example: return jsonify({'name': 'Samiksha'})`},
+  {title:"Module 9: Error Handling", content:`Flask handles errors with errorhandler decorator.
+Custom 404, 500 pages.
+Can log errors for debugging.
+Supports try-except in routes.
+Redirects can be used on error.
+Ensures user-friendly messages.
+Maintains application stability.
+Can send email alerts on errors.
+Supports logging modules.
+Example: @app.errorhandler(404) def page_not_found(e): return 'Not Found'`},
+  {title:"Module 10: Deployment", content:`Deploy Flask app on production server.
+Use WSGI servers like Gunicorn or uWSGI.
+Can deploy on Heroku, AWS, or VPS.
+Ensure environment variables set.
+Use reverse proxy (Nginx).
+Enable SSL for security.
+Configure database connections.
+Static files served properly.
+Use virtualenv for dependencies.
+Example: gunicorn app:app`}
+],
+
+// -------------------- Data Structures --------------------
+dsa:[
+  {title:"Module 1: Arrays", content:`Arrays store multiple items in contiguous memory.
+Access via index.
+Fixed or dynamic size based on language.
+Used in sorting, searching, and iteration.
+Supports multi-dimensional arrays.
+Operations include insertion, deletion, traversal.
+Useful for performance-critical apps.
+Supports iteration with loops.
+Example: arr = [1,2,3,4,5]`},
+  {title:"Module 2: Linked Lists", content:`Linked lists store data in nodes.
+Each node has data and pointer to next node.
+Supports singly, doubly, circular types.
+Dynamic memory allocation.
+Efficient insertions and deletions.
+Traversing requires loop or recursion.
+Used in stacks, queues, graphs.
+Can reverse the list.
+Example: head -> node1 -> node2 -> node3`},
+  {title:"Module 3: Stack", content:`Stack is LIFO data structure.
+Push adds element.
+Pop removes element.
+Peek views top element.
+Used in recursion and function calls.
+Supports balancing symbols.
+Used in undo features.
+Implemented via arrays or linked lists.
+Example: push(5), pop() -> 5`},
+  {title:"Module 4: Queue", content:`Queue is FIFO data structure.
+Enqueue adds element.
+Dequeue removes element.
+Used in scheduling and buffers.
+Supports circular and priority queues.
+Helps in resource management.
+Implemented via array or linked list.
+Useful in BFS and algorithms.
+Example: enqueue(10), dequeue() -> 10`},
+  {title:"Module 5: Trees", content:`Trees are hierarchical structures.
+Root node at top.
+Each node has children.
+Binary tree, binary search tree, AVL, etc.
+Used in searching, sorting, expression parsing.
+Supports traversal: preorder, inorder, postorder.
+Dynamic memory allocation.
+Efficient lookup.
+Example: Root -> Left -> Right`},
+  {title:"Module 6: Graphs", content:`Graphs consist of vertices and edges.
+Directed or undirected.
+Weighted or unweighted.
+Used in networks, social graphs.
+Representation: adjacency matrix/list.
+Traversal using BFS/DFS.
+Detect cycles and shortest paths.
+Useful in routing algorithms.
+Example: nodeA -> nodeB`},
+  {title:"Module 7: Hashing", content:`Hashing stores data in key-value pairs.
+Hash functions map keys to indices.
+Supports collision handling.
+Used in dictionaries and caches.
+Efficient for search operations.
+Fixed size or dynamic.
+Used in cryptography and data structures.
+Provides constant time access.
+Example: dict[key] = value`},
+  {title:"Module 8: Recursion", content:`Recursion is a function calling itself.
+Base case stops recursion.
+Used in divide and conquer algorithms.
+Stack memory stores calls.
+Solves tree, graph, sorting problems.
+Can be inefficient if not optimized.
+Tail recursion can help optimization.
+Debugging requires tracing calls.
+Example: factorial(n) = n*factorial(n-1)`},
+  {title:"Module 9: Searching", content:`Searching finds elements in data structures.
+Linear search checks each element.
+Binary search requires sorted data.
+Hashing can speed up search.
+Used in arrays, lists, trees.
+Helps in problem-solving.
+Can return index or boolean.
+Example: binarySearch(arr, 10)`},
+  {title:"Module 10: Sorting", content:`Sorting arranges elements in order.
+Common algorithms: bubble, selection, insertion, merge, quick.
+Important for optimization.
+Can be ascending or descending.
+Sorting affects search performance.
+Used in databases and applications.
+Supports stable and unstable sorts.
+Implemented recursively or iteratively.
+Example: arr.sort()`}  
+],
+
+// Artificial Intelligence
+ai:[
+{title:"Module 1: Introduction to AI", content:`AI is simulation of human intelligence.
+Includes reasoning, learning, problem-solving.
+Used in robotics, NLP, computer vision.
+Can be rule-based or data-driven.
+Machine learning is subset of AI.
+Deep learning is part of ML.
+AI applications are widespread.
+Requires data preprocessing.
+Evaluation uses metrics.
+Example: predicting stock prices using ML.`},
+// Modules 2–10: Machine Learning Basics, Supervised, Unsupervised, Neural Networks, NLP, Computer Vision, Reinforcement Learning, AI Ethics, AI Projects
+],
+
+// Cloud Computing
+cloud:[
+{title:"Module 1: Cloud Basics", content:`Cloud computing delivers resources over the internet.
+Models: IaaS, PaaS, SaaS.
+Supports storage, computing, networking.
+Providers: AWS, Azure, GCP.
+Scalable and flexible.
+Reduces infrastructure cost.
+Can deploy virtual machines.
+Supports APIs and serverless.
+Data centers distributed globally.
+Example: Deploy web app on AWS EC2.`},
+// Modules 2–10: Virtualization, Storage, Networking, Security, Monitoring, Serverless, Containers, DevOps, Deployment, Cloud Projects
+],
+
+// Cyber Security
+cyber:[
+{title:"Module 1: Introduction to Cyber Security", content:`Cybersecurity protects digital systems.
+Focus on confidentiality, integrity, availability.
+Threats: malware, phishing, hacking.
+Uses firewalls, encryption, passwords.
+Security policies enforce rules.
+Vulnerabilities must be patched.
+Regular monitoring needed.
+User education reduces risk.
+Incident response plans are essential.
+Example: HTTPS encrypts web traffic.`},
+// Modules 2–10: Network Security, Application Security, Cryptography, Ethical Hacking, Risk Management, Security Audits, Penetration Testing, Security Tools, Cyber Projects
+],
+java:[
+{title:"Module 1: Java Basics", content:`Java is object-oriented.
+Runs on JVM.
+Platform independent.
+Syntax is similar to C.
+Supports classes and objects.
+Variables must be typed.
+Methods define behavior.
+Supports inheritance.
+Used in Android and enterprise apps.
+Example: System.out.println("Hello");`},
+{title:"Module 2: Variables", content:`Variables store data.
+Must declare type.
+Primitive types: int, float, boolean, char.
+Reference types: arrays, strings, objects.
+Constants with final keyword.
+Naming rules apply.
+Variables can be initialized.
+Supports scope rules.
+Local, global, instance variables.
+Example: int x = 10; String name = "Samiksha";`},
+{title:"Module 3: Operators", content:`Arithmetic: + - * / %.
+Comparison: == != > <.
+Logical: && || !.
+Assignment: = += -=.
+Bitwise: &, |, ^, ~.
+Operators control logic.
+Operator precedence matters.
+Used in conditions.
+Supports expressions.
+Example: a = 5; b = 10; int c = a+b;`},
+{title:"Module 4: Conditions", content:`if checks conditions.
+else handles alternative.
+else if handles multiple.
+switch handles multiple cases.
+Nested if allowed.
+Boolean expressions evaluate true/false.
+Comparison operators are used.
+Logical operators combine conditions.
+Used in decision making.
+Example: if(age>18) System.out.println("Adult");`},
+{title:"Module 5: Loops", content:`for loops iterate sequences.
+while loops repeat until false.
+do-while loops execute at least once.
+break exits loop.
+continue skips iteration.
+Nested loops possible.
+Counters control repetitions.
+Used in automation.
+Looping over arrays.
+Example: for(int i=0;i<5;i++){System.out.println(i);}`},
+{title:"Module 6: Arrays", content:`Arrays store multiple elements.
+Fixed size.
+Access via index.
+Supports loops.
+Multidimensional arrays allowed.
+Stores primitives and objects.
+Useful for collections.
+Iterate using for loop.
+Array length property.
+Example: int arr[]={1,2,3};`},
+{title:"Module 7: Methods", content:`Methods define reusable code.
+Defined inside class.
+Can take parameters.
+Can return values.
+Supports overloading.
+Helps modularity.
+Can be recursive.
+Supports encapsulation.
+Example: public int add(int a,int b){return a+b;}
+Used in programs.`},
+{title:"Module 8: Classes", content:`Class blueprint for objects.
+Contains attributes and methods.
+Supports encapsulation.
+Can be instantiated.
+Constructors initialize objects.
+Supports inheritance.
+Nested classes possible.
+Access modifiers public/private/protected.
+Used to organize code.
+Example: class Person { String name; }`},
+{title:"Module 9: Inheritance", content:`Reuse code from parent class.
+Extends keyword used.
+Supports single, multilevel inheritance.
+Constructors called in order.
+Super keyword access parent.
+Override methods to change behavior.
+Polymorphism works with inheritance.
+Encapsulation still applies.
+Used to reduce redundancy.
+Example: class Student extends Person {}`},
+{title:"Module 10: Exception Handling", content:`Handles runtime errors.
+try block executes code.
+catch handles exceptions.
+finally always runs.
+Throw keyword raises exceptions.
+Multiple catch blocks allowed.
+Custom exceptions possible.
+Useful in production.
+Prevents crashes.
+Example: try{ int x=5/0;}catch(Exception e){}`}
+]
+};
+
+// Current course
+let currentCourse="";
+
+// Open course and display modules
+function openCourse(course){
+currentCourse=course;
+let html="<h3>Modules</h3>";
+courses[course].forEach((m,index)=>{
+html+=`<div class="module" onclick="showModule('${course}',${index})">${m.title}</div>`;
+});
+html+=`<button onclick="showQuiz()">Start Quiz</button>`;
+document.getElementById("modules").innerHTML=html;
+document.getElementById("content").innerHTML="";
+document.getElementById("quiz").innerHTML="";
+}
+
+// Show module content
+function showModule(course,index){
+document.getElementById("content").innerHTML=`
+<h3>${courses[course][index].title}</h3>
+<pre>${courses[course][index].content}</pre>
+<button onclick="saveProgress('${course}',${index+1})">Mark as Completed</button>
+`;
+}
+
+// Save progress to backend
+function saveProgress(course,moduleIndex){
+fetch("/save_progress",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+course:course,
+module:moduleIndex,
+score:10
+})
+})
+.then(res=>res.text())
+.then(data=>{
+alert("Progress saved! Refresh dashboard to see update.");
+});
+}
+
+// Show quiz
+function showQuiz(){
+document.getElementById("quiz").innerHTML=`
+<h3>${currentCourse} Quiz</h3>
+<p>1. Write one important concept:</p>
+<input id="q1">
+<p>2. Write one syntax/example:</p>
+<input id="q2">
+<button onclick="submitQuiz()">Submit</button>
+<div id="result"></div>
+`;
+}
+
+// Submit quiz and auto-save
+function submitQuiz(){
+let score=0;
+
+if(document.getElementById("q1").value.length>2) score+=5;
+if(document.getElementById("q2").value.length>2) score+=5;
+
+// Save quiz score
+fetch("/save_progress",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+course:currentCourse,
+module:courses[currentCourse].length,
+score:score
+})
+})
+.then(res=>res.text())
+.then(data=>{
+document.getElementById("result").innerHTML="Score: "+score+"/10";
+
+// ✅ AUTO REDIRECT AFTER COMPLETION
+setTimeout(()=>{
+    alert("Course Completed! Redirecting to Dashboard...");
+    window.location.href = "/dashboard";
+}, 1500);
+
+});
+}
+</script>
+
+
+</body>
+</html>

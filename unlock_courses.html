@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Unlock Courses</title>
+<style>
+body{
+    font-family:Arial;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    text-align:center;
+    padding-top:100px;
+}
+
+.box{
+    background:white;
+    color:black;
+    width:400px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🔒 Unlock Premium Courses</h2>
+    <p>Access all AI, Web, Python, DSA courses</p>
+    <h3>₹199 Only</h3>
+
+    <button onclick="goToPayment()">Proceed to Payment</button>
+</div>
+
+<script>
+function goToPayment(){
+    window.location.href = "/payment";
+}
+</script>
+
+</body>
+</html>

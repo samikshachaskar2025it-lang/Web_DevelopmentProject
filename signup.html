@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-box {
+    background: #f9fafb;  /* light soft grey */
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .captcha-box {
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            background: #eee;
+            padding: 10px;
+            border-radius: 8px;
+            user-select: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <form method="POST" action="/signup" class="form-box" onsubmit="return validateCaptcha()">
+        <h2>Create Account</h2>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="text" name="phone" placeholder="Phone Number">
+        <input type="text" name="education" placeholder="Education">
+        <input type="text" name="career_goal" placeholder="Career Goal">
+
+        <!-- ✅ CAPTCHA DISPLAY -->
+        <div class="captcha-box" id="captchaText"></div>
+
+        <!-- USER INPUT -->
+        <input type="text" id="captchaInput" placeholder="Enter CAPTCHA" required>
+
+        <button type="submit">Signup</button>
+
+        <p>Already have an account? <a href="/login">Login</a></p>
+    </form>
+</div>
+
+<script>
+let generatedCaptcha = "";
+
+// Generate random letters
+function generateCaptcha() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    generatedCaptcha = "";
+    for (let i = 0; i < 6; i++) {
+        generatedCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    document.getElementById("captchaText").innerText = generatedCaptcha;
+}
+
+// Validate captcha
+function validateCaptcha() {
+    let userInput = document.getElementById("captchaInput").value;
+
+    if (userInput !== generatedCaptcha) {
+        alert("Captcha incorrect!");
+        generateCaptcha(); // refresh captcha
+        return false;
+    }
+    return true;
+}
+
+// Run on load
+window.onload = generateCaptcha;
+</script>
+
+</body>
+</html>

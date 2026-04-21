@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Analyzer Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+body {min-height:100vh; background:#f0f4f8; display:flex; justify-content:center; align-items:flex-start; padding:50px 20px;}
+.container {background:white; width:100%; max-width:650px; border-radius:15px; padding:35px 30px; box-shadow:0 10px 40px rgba(0,0,0,0.1);}
+.container h1 {text-align:center; color:#2563eb; margin-bottom:30px; font-size:2rem;}
+.section {margin-bottom:25px;}
+.section label {display:block; font-weight:500; margin-bottom:8px; color:#1e293b;}
+.section input[type="file"], .section textarea {width:100%; padding:12px 15px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; background:#f8fafc; outline:none; transition:0.2s;}
+.section input[type="file"]:focus, .section textarea:focus {border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,0.15);}
+.section textarea {min-height:100px; resize: vertical;}
+button {width:100%; padding:14px 0; border:none; border-radius:50px; background:#2563eb; color:white; font-weight:600; font-size:1.1rem; cursor:pointer; transition:0.3s;}
+button:hover {background:#1d4ed8;}
+.result {margin-top:30px; padding:20px; background:#e0f2fe; border-left:5px solid #2563eb; border-radius:10px; display:none;}
+.result h3 {margin-bottom:15px;}
+.result ul {list-style-type: disc; padding-left:20px; color:#1e3a8a;}
+@media(max-width:600px){.container {padding:25px 20px;}}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Resume Analyzer Demo</h1>
+
+    <div class="section">
+        <label for="resume_pdf">Upload Your Resume (PDF)</label>
+        <input type="file" name="resume_pdf" id="resume_pdf" accept=".pdf">
+    </div>
+
+    <div class="section">
+        <label for="job_skills">Job / Company Required Skills</label>
+        <textarea name="job_skills" id="job_skills" placeholder="HTML, CSS, JavaScript, React, Git"></textarea>
+    </div>
+
+    <button type="button" onclick="analyzeSkills()">Analyze Skills</button>
+
+    <div class="result" id="resultBox">
+        <h3>Missing Skills:</h3>
+        <ul id="missingSkills"></ul>
+    </div>
+</div>
+
+<script>
+function analyzeSkills() {
+    const jobSkillsInput = document.getElementById('job_skills').value.split(',').map(s => s.trim()).filter(s => s);
+    if(jobSkillsInput.length === 0) {
+        alert("Please type required job skills!");
+        return;
+    }
+
+    // Demo resume skills (hardcoded)
+    const resumeSkills = ["HTML", "CSS", "JavaScript"]; // simulate resume content
+
+    const missingSkills = jobSkillsInput.filter(skill => !resumeSkills.map(s=>s.toLowerCase()).includes(skill.toLowerCase()));
+
+    const box = document.getElementById('resultBox');
+    const list = document.getElementById('missingSkills');
+    list.innerHTML = '';
+
+    if(missingSkills.length === 0){
+        list.innerHTML = "<li>All required skills are present!</li>";
+    } else {
+        missingSkills.forEach(skill => {
+            const li = document.createElement('li');
+            li.textContent = skill;
+            list.appendChild(li);
+        });
+    }
+    box.style.display = 'block';
+}
+</script>
+
+</body>
+</html>

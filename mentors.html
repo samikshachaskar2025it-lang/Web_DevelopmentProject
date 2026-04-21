@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Become a Mentor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<h2>Become a Mentor</h2>
+<form action="/add_mentor" method="post" enctype="multipart/form-data">
+    Name:<br><input type="text" name="name" required><br>
+    Email:<br><input type="email" name="email" required><br>
+    Skills:<br><input type="text" name="skills" required><br>
+    Experience Years:<br><input type="number" name="experience" required><br>
+    Bio:<br><textarea name="bio"></textarea><br>
+    Rating:<br><input type="number" step="0.1" name="rating" required><br>
+    Price Per Session:<br><input type="number" name="price" required><br>
+    Profile Photo:<br><input type="file" name="photo"><br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<div style="margin-top:20px;">
+    <a href="/mentors_list">View All Mentors</a>
+</div>
+</body>
+</html>

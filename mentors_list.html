@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Mentors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<h2>Available Mentors</h2>
+<div style="margin-bottom:20px;">
+    <a href="/mentors">Add New Mentor</a>
+</div>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px;">
+    {% for mentor in mentors %}
+    <div style="border:1px solid #ccc; padding:10px; width:250px; text-align:center;">
+        {% if mentor[6] %}
+        <img src="/static/uploads/{{ mentor[6] }}" width="100" height="100" alt="Profile"><br>
+        {% endif %}
+        <h3>{{ mentor[0] }}</h3>
+        <p><b>Skills:</b> {{ mentor[1] }}</p>
+        <p><b>Experience:</b> {{ mentor[2] }} years</p>
+        <p><b>Bio:</b> {{ mentor[3] }}</p>
+        <p><b>Rating:</b> ⭐ {{ mentor[4] }}</p>
+        <p><b>Price:</b> ₹{{ mentor[5] }}</p>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secure Checkout</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#f5f7fb;
+}
+
+.container{
+    display:flex;
+    gap:20px;
+    padding:30px;
+}
+
+.left,.right{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.left{flex:2;}
+.right{flex:1;}
+
+h2{margin-bottom:10px;}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input:focus{
+    border-color:#6d28d9;
+    outline:none;
+}
+
+.error{
+    color:red;
+    font-size:12px;
+    display:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#6d28d9;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{background:#5b21b6;}
+
+.summary{line-height:1.8;}
+.total{font-weight:bold;font-size:18px;}
+
+.success{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+<div class="left">
+<h2>💳 Secure Payment</h2>
+
+<form onsubmit="return validateForm()">
+
+<input type="text" id="name" placeholder="Card Holder Name">
+<div class="error" id="nameError">Enter valid name</div>
+
+<input type="email" id="email" placeholder="Email">
+<div class="error" id="emailError">Enter valid email</div>
+
+<input type="text" id="card" placeholder="Card Number (16 digits)">
+<div class="error" id="cardError">Card must be 16 digits</div>
+
+<div style="display:flex; gap:10px;">
+<input type="text" id="expiry" placeholder="MM/YY">
+<input type="text" id="cvc" placeholder="CVC">
+</div>
+<div class="error" id="expiryError">Invalid expiry (MM/YY)</div>
+<div class="error" id="cvcError">Invalid CVC (3 digits)</div>
+
+<input type="number" id="amount" placeholder="Enter Amount (₹)">
+<div class="error" id="amountError">Enter valid amount</div>
+
+<button type="submit">Pay Now</button>
+
+</form>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="right">
+<h3>Order Summary</h3>
+
+<div class="summary">
+<p>Custom Payment</p>
+<p id="showAmount">Amount: ₹0</p>
+<hr>
+<p class="total" id="total">Total: ₹0</p>
+</div>
+
+<p style="font-size:12px;color:gray;margin-top:10px;">
+🔒 Secure Payment | Demo Project
+</p>
+</div>
+
+</div>
+
+<script>
+
+// LIVE AMOUNT UPDATE
+document.getElementById("amount").addEventListener("input", function(){
+    let amt = this.value || 0;
+    document.getElementById("showAmount").innerText = "Amount: ₹" + amt;
+    document.getElementById("total").innerText = "Total: ₹" + amt;
+});
+
+// VALIDATION FUNCTION
+function validateForm(){
+
+    let valid = true;
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let card = document.getElementById("card").value.trim();
+    let expiry = document.getElementById("expiry").value.trim();
+    let cvc = document.getElementById("cvc").value.trim();
+    let amount = document.getElementById("amount").value.trim();
+
+    // RESET ERRORS
+    document.querySelectorAll(".error").forEach(e=>e.style.display="none");
+
+    // NAME
+    if(name.length < 3){
+        document.getElementById("nameError").style.display="block";
+        valid=false;
+    }
+
+    // EMAIL
+    if(!email.includes("@")){
+        document.getElementById("emailError").style.display="block";
+        valid=false;
+    }
+
+    // CARD
+    if(!/^[0-9]{16}$/.test(card)){
+        document.getElementById("cardError").style.display="block";
+        valid=false;
+    }
+
+    // EXPIRY
+    if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)){
+        document.getElementById("expiryError").style.display="block";
+        valid=false;
+    }
+
+    // CVC
+    if(!/^[0-9]{3}$/.test(cvc)){
+        document.getElementById("cvcError").style.display="block";
+        valid=false;
+    }
+
+    // AMOUNT
+    if(amount <= 0){
+        document.getElementById("amountError").style.display="block";
+        valid=false;
+    }
+
+    // SUCCESS FLOW
+    if(valid){
+
+        // Show success UI
+        document.body.innerHTML = `
+        <div class="success">
+            <div>
+                <h2>✅ Payment Successful</h2>
+                <p>Redirecting to courses...</p>
+            </div>
+        </div>
+        `;
+
+        // Redirect after 2 sec
+        setTimeout(()=>{
+            window.location.href = "/courses";
+        },2000);
+    }
+
+    return false;
+}
+</script>
+
+</body>
+</html>
